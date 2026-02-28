@@ -36,7 +36,6 @@ go run cmd/api/main.go
     /internal # Código privado
     /transport # Handlers HTTP
     /service # Lógica de negocio
-    /store # Acceso a datos
     /model # Estructuras de datos
 ---
  
@@ -44,16 +43,16 @@ go run cmd/api/main.go
 | Método | Ruta               | Descripción                | Ejemplo de cuerpo (JSON) |
 |--------|--------------------|----------------------------|--------------------------|
 | GET    | /canciones         | Obtener todas              | -                        |
-| POST   | /canciones         | Crear una canción          | `{"album_id":1,"titulo":"Mi canción","duracion_segundos":180,"artistas_invitados":["Artista1"]}` |
+| POST   | /canciones         | Crear una canción          | `{ "album_id": 1, ... }` |
 | GET    | /canciones/{id}    | Obtener una                | -                        |
-| PUT    | /canciones/{id}    | Actualizar                 | `{"titulo":"Nuevo título"}` |
+| PUT    | /canciones/{id}    | Actualizar                 | `{ "titulo": "...", ...}`|
 | DELETE | /canciones/{id}    | Eliminar                   | -                        |
 
 ### Ejemplo con curl
 ```bash
 curl -X POST http://localhost:8080/canciones \
   -H "Content-Type: application/json" \
-  -d '{"album_id":1,"titulo":"Mi canción","duracion_segundos":180,"artistas_invitados":["Artista1"]}'
+  -d '{"album_id":1,"titulo":"Mi canción","duracion_segundos":180,"artistas_invitados":[]}'
 
 ## 📄 Licencia
 MIT © [Ricardo_TEX]
