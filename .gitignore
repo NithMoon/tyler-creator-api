@@ -1,0 +1,10 @@
+# Secretos
+.env
+
+# Ejecutables
+api
+*.exe
+*.bin
+
+# Logs
+*.log
