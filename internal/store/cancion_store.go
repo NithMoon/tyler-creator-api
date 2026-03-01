@@ -11,7 +11,7 @@ import (
 
 type Store interface {
 	GetByID(id int) (*model.Cancion, error)
-	GetAll() ([]*model.Cancion, error)
+	GetAll(limit,offset int) ([]*model.Cancion, error)
 	Create(cancion *model.Cancion) (*model.Cancion, error)
 	Update(id int, cancion *model.Cancion) (*model.Cancion, error)
 	Delete(id int) error
@@ -25,9 +25,9 @@ func New(db *sql.DB) Store{
 	return &store{db: db}
 }
 
-func (s *store) GetAll()([]*model.Cancion, error){
-	q:= `SELECT id, album_id, titulo, duracion_segundos, artistas_invitados FROM canciones`
-	rows, err := s.db.Query(q)
+func (s *store) GetAll(limit, offset int)([]*model.Cancion, error){
+	q:= `SELECT id, album_id, titulo, duracion_segundos, artistas_invitados FROM canciones LIMIT $1 OFFSET $2`
+	rows, err := s.db.Query(q, limit, offset)
 
 	if err !=  nil{
 		return nil, err

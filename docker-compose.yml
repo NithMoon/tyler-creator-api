@@ -1,0 +1,31 @@
+services:
+  # SERVICIO 1: La Base de Datos
+  db:
+    image: postgres:15-alpine
+    container_name: tyler_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+
+  # SERVICIO 2: Tu API de Go
+  api:
+    build: .
+    container_name: tyler_api
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      # IMPORTANTE: Dentro de Docker, el host no es "localhost", es "db"
+      - DB_HOST=db
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

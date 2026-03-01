@@ -17,12 +17,15 @@ func (m *mockStore) Delete(id int) error {
 	return nil // Siempre fingimos que el borrado fue exitoso
 }
 
-func (m *mockStore) GetAll() ([]*model.Cancion, error){
+func (m *mockStore) GetAll(limit,offset int) ([]*model.Cancion, error){
 	return nil,nil
 }
 
 func (m *mockStore) GetByID(id int)(*model.Cancion, error){
-	return nil,nil
+	if id == 99{
+		return nil,nil
+	}
+	return &model.Cancion{ID: id, Titulo:"Cancion de prueba"},nil
 }
 
 func (m *mockStore) Create(cancion *model.Cancion) (*model.Cancion, error){
@@ -37,25 +40,53 @@ func (m *mockStore) Update(id int, cancion *model.Cancion) (*model.Cancion, erro
 // =========================================================
 // 2. LA PRUEBA (Test)
 // =========================================================
-func TestBorrarCancion_FallaConIDInvalido(t *testing.T) {
-	// 🟢 ARRANGE (Preparar)
-	// Instanciamos nuestro impostor (mock) y se lo pasamos al Service
-	miStoreFalso := &mockStore{}
-	miServicio := New(miStoreFalso)
+func TestBorrarCancion_TableDriven(t *testing.T) {
+    // --- PRE-ARRANGE ---
+    // Definimos la tabla de casos. Esto es parte de la preparación global.
+    tests := []struct {
+        name          string
+        id            int
+        errorEsperado string
+    }{
+        {"ID cero", 0, "ID invalido"},            // Caso: Validación simple
+        {"ID que no existe", 99, "La cancion no existe"}, // Caso: Tu nueva mejora (SELECT previo)
+        {"ID valido", 4, ""},                     // Caso: Éxito (error nil)
+    }
 
-	// 🟡 ACT (Actuar)
-	// Intentamos borrar la canción con un ID inválido (ejemplo: 0 o -5)
-	err := miServicio.BorrarCancion(0)
+    // Instanciamos las dependencias una sola vez para todos los tests
+    miStoreFalso := &mockStore{}
+    miServicio := New(miStoreFalso)
 
-	// 🔴 ASSERT (Afirmar)
-	// 1. Verificamos que SÍ haya dado un error (porque el ID es 0)
-	if err == nil {
-		t.Errorf("Se esperaba un error por enviar un ID 0, pero no dio ningún error")
-	}
+    for _, tt := range tests {
+        // t.Run crea un "sub-test" para cada fila de la tabla
+        t.Run(tt.name, func(t *testing.T) {
+            
+            // 🟢 ARRANGE (Preparar)
+            // En este caso, la preparación es simplemente tomar los datos 
+            // de la fila actual (tt.id y tt.errorEsperado).
+            idAProbar := tt.id
 
-	// 2. Verificamos que el mensaje del error sea EXACTAMENTE el de tu validación
-	mensajeEsperado := "La cancion no existe"
-	if err != nil && err.Error() != mensajeEsperado {
-		t.Errorf("Se esperaba el error '%s', pero se obtuvo '%s'", mensajeEsperado, err.Error())
-	}
+            // 🟡 ACT (Actuar)
+            // Ejecutamos la función real que queremos testear.
+            // Guardamos el resultado (err) para analizarlo luego.
+            err := miServicio.BorrarCancion(idAProbar)
+
+            // 🔴 ASSERT (Afirmar)
+            // Comparamos el resultado obtenido con lo que dice nuestra tabla.
+            
+            // Caso A: No esperábamos error (errorEsperado es "")
+            if tt.errorEsperado == "" {
+                if err != nil {
+                    t.Errorf("FAIL [%s]: No se esperaba error, pero se obtuvo: %v", tt.name, err)
+                }
+            } else {
+                // Caso B: Sí esperábamos un error específico
+                if err == nil {
+                    t.Errorf("FAIL [%s]: Se esperaba error '%s', pero el resultado fue exitoso (nil)", tt.name, tt.errorEsperado)
+                } else if err.Error() != tt.errorEsperado {
+                    t.Errorf("FAIL [%s]: Se obtuvo error '%s', pero queríamos '%s'", tt.name, err.Error(), tt.errorEsperado)
+                }
+            }
+        })
+    }
 }
