@@ -1,5 +1,6 @@
 package middleware
 
+//guardia de seguridad
 import (
 	"net/http"
 )
@@ -28,5 +29,26 @@ func ApiKeyAuth(expectedKey string, next http.HandlerFunc) http.HandlerFunc {
 		}
 
 		next(w, r)
+	}
+}
+
+func CORS(next http.HandlerFunc) http.HandlerFunc{
+
+	return func(w http.ResponseWriter, r *http.Request){
+		// 🌐 1. Permiso de Origen: ¿Qué URL frontal tiene permitido conectarse?
+		w.Header().Set("Access-Control-Allow-Origin", "http://localhost:3000")
+		//🛠️ 2. Permiso de Métodos: ¿Qué acciones aceptamos?
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST ,PUT, DELETE, OPTIONS")
+		// 🔑 3. Permiso de Encabezados: ¿Qué datos extra puede traer la petición?
+		w.Header().Set("Acces-Control-Allow-Headers", "Content type, X-API-KEY")
+
+
+		// 🛑 4. Vuelo de reconocimiento: Si es OPTIONS, confirmamos permisos al navegador y cortamos el flujo aquí.
+		if r.Method == http.MethodOptions{
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		// 🟢 5. Petición real: Si es GET/POST/PUT/DELETE, dejamos que pase a la siguiente capa.
+		next(w,r)
 	}
 }
