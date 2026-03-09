@@ -6,15 +6,12 @@
     <title>Tyler API - Discografía</title>
     <link href="./src/styles/output.css" rel="stylesheet" />
   </head>
-  <body
-    class="max-w-xl mx-auto min-h-dvh border border-black bg-linear-to-b from-black via-sky-800 to-gray-950 text-white"
-  >
-    <h1 class="text-4xl font-bold text-green-400">Tyler, The Creator API</h1>
+  <body class="m-0 max-w-xl mx-auto min-h-dvh bg-linear-to-b from-black via-sky-800 to-gray-950 text-white">
+    
+    <h1 class="text-4xl font-bold text-green-400 mt-4 px-4">Tyler, The Creator API</h1>
 
     <section class="mt-5 px-4">
-      <form
-        class="flex flex-col md:flex-row items-center max-w-2xl mx-auto gap-2"
-      >
+      <form class="flex flex-col md:flex-row items-center max-w-2xl mx-auto gap-2">
         <input
           id="buscador"
           placeholder="Buscar canción"
@@ -23,21 +20,64 @@
         />
 
         <div class="flex space-x-2 w-full md:w-auto">
-          <button
-            id="btn-buscar"
-            class="flex-1 md:flex-none text-white bg-pink-700 hover:bg-pink-800 px-5 py-3 rounded-lg font-medium transition-colors"
-          >
+          <button id="btn-buscar" type="button" class="flex-1 md:flex-none text-white bg-pink-700 hover:bg-pink-800 px-5 py-3 rounded-lg font-medium transition-colors">
             Buscar
           </button>
-          <button
-            id="btn-cargar"
-            class="flex-1 md:flex-none text-white bg-green-700 hover:bg-green-800 px-5 py-3 rounded-lg font-medium transition-colors"
-          >
-            Cargar 10 canciones
+          <button id="btn-cargar" type="button" class="flex-1 md:flex-none text-white bg-green-700 hover:bg-green-800 px-5 py-3 rounded-lg font-medium transition-colors">
+            Cargar 10
+          </button>
+          <button id="btn-nuevo" type="button" class="flex-1 md:flex-none text-white bg-sky-700 hover:bg-sky-800 px-5 py-3 rounded-lg font-medium transition-colors">
+            + Nuevo
           </button>
         </div>
       </form>
     </section>
+
+    <section class="mt-8 px-4 pb-10" id="contenedor-canciones">
+      <ul id="lista-canciones" class="space-y-3">
+        </ul>
+    </section>
+
+    <dialog id="modal-form" class=" m-auto bg-gray-900 text-white p-6 rounded-lg border border-sky-700 backdrop:bg-black/70 w-11/12 max-w-md">
+        <h2 id="modal-titulo" class="text-2xl font-bold text-green-400 mb-4">Canción</h2>
+        <form id="form-cancion" class="flex flex-col gap-4">
+            <input type="hidden" id="input-id" name="id">
+            
+            <div class="flex flex-col">
+                <label class="text-sm mb-1 text-sky-300 font-bold uppercase">Título</label>
+                <input type="text" id="input-titulo" name="titulo" class="p-2 bg-gray-800 rounded border border-gray-600 outline-none focus:border-sky-500 text-white" required>
+            </div>
+
+            <div class="flex flex-col">
+                <label class="text-sm mb-1 text-sky-300 font-bold uppercase">Álbum ID</label>
+                <input type="number" id="input-album" name="album" class="p-2 bg-gray-800 rounded border border-gray-600 outline-none focus:border-sky-500 text-white" required>
+            </div>
+
+            <div class="flex flex-col">
+                <label class="text-sm mb-1 text-sky-300 font-bold uppercase">Duración (seg)</label>
+                <input type="number" id="input-duracion"  name="duracion" class="p-2 bg-gray-800 rounded border border-gray-600 outline-none focus:border-sky-500 text-white" required>
+            </div>
+
+            <div class="flex flex-col">
+                <label class="text-sm mb-1 text-sky-300 font-bold uppercase">Artistas</label>
+                <input type="text" id="input-artistas" name="artistas" class="p-2 bg-gray-800 rounded border border-gray-600 outline-none focus:border-sky-500 text-white" required>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button type="submit" class="flex-1 bg-green-700 py-2 rounded font-bold hover:bg-green-800 transition-colors uppercase">Guardar</button>
+                <button type="button" id="btn-cerrar-form" class="flex-1 bg-gray-700 py-2 rounded font-bold hover:bg-gray-600 transition-colors uppercase">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="modal-eliminar" class=" m-auto bg-gray-900 text-white p-6 rounded-lg border border-pink-700 backdrop:bg-black/70 w-11/12 max-w-sm text-center">
+        <h2 class="text-xl font-bold text-pink-500 mb-2 uppercase">¿Eliminar canción?</h2>
+        <p class="mb-6 text-gray-300">Vas a borrar: <br><span id="texto-eliminar" class="font-bold text-white italic"></span></p>
+        <div class="flex gap-2">
+            <button id="btn-confirmar-eliminar" class="flex-1 bg-pink-700 py-2 rounded font-bold hover:bg-pink-800 transition-colors uppercase">Sí, borrar</button>
+            <button id="btn-cerrar-eliminar" class="flex-1 bg-gray-700 py-2 rounded font-bold hover:bg-gray-600 transition-colors uppercase">Cancelar</button>
+        </div>
+    </dialog>
 
     <script type="module" src="./src/main.js"></script>
   </body>

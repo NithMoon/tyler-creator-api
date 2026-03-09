@@ -40,7 +40,7 @@ func CORS(next http.HandlerFunc) http.HandlerFunc{
 		//🛠️ 2. Permiso de Métodos: ¿Qué acciones aceptamos?
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST ,PUT, DELETE, OPTIONS")
 		// 🔑 3. Permiso de Encabezados: ¿Qué datos extra puede traer la petición?
-		w.Header().Set("Acces-Control-Allow-Headers", "Content type, X-API-KEY")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-API-KEY")
 
 
 		// 🛑 4. Vuelo de reconocimiento: Si es OPTIONS, confirmamos permisos al navegador y cortamos el flujo aquí.

@@ -98,6 +98,8 @@ func (h *CancionHandler) HandleCancionByID(w http.ResponseWriter, r *http.Reques
 			http.Error(w,"input invalido", http.StatusBadRequest)
 			return
 		}	
+		
+		cancion.ID = id
 
 		updated, err := h.service.UpdateCancion(id, &cancion); if err != nil{
 			http.Error(w,err.Error(), http.StatusInternalServerError)
